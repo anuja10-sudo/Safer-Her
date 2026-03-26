@@ -192,6 +192,37 @@ export const removeEmergencyContact = (userId, contactId) => {
 };
 
 /**
+ * Update an existing emergency contact
+ */
+export const updateEmergencyContact = (userId, contactId, updates) => {
+  const users = getAllUsers();
+  const userIndex = users.findIndex((u) => u.id === userId);
+
+  if (userIndex === -1) return null;
+
+  const contacts = users[userIndex].emergencyContacts || [];
+  const idx = contacts.findIndex((c) => c.id === contactId);
+  if (idx === -1) return null;
+
+  contacts[idx] = {
+    ...contacts[idx],
+    ...updates,
+    updatedAt: new Date().toISOString(),
+  };
+  users[userIndex].emergencyContacts = contacts;
+  localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+
+  // Sync current user cache
+  const currentUser = getCurrentUser();
+  if (currentUser && currentUser.id === userId) {
+    currentUser.emergencyContacts = contacts;
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(currentUser));
+  }
+
+  return contacts[idx];
+};
+
+/**
  * Get emergency contacts for user
  */
 export const getEmergencyContacts = (userId) => {
@@ -257,6 +288,30 @@ export const updateUserSettings = (userId, settings) => {
 };
 
 /**
+ * Update core user profile fields (name, phone, email, address, etc.)
+ */
+export const updateUserProfile = (userId, data) => {
+  const users = getAllUsers();
+  const userIndex = users.findIndex((u) => u.id === userId);
+  if (userIndex === -1) return null;
+
+  const updated = {
+    ...users[userIndex],
+    ...data,
+    updatedAt: new Date().toISOString(),
+  };
+
+  users[userIndex] = updated;
+  localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+
+  if (getCurrentUser()?.id === userId) {
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(updated));
+  }
+
+  return updated;
+};
+
+/**
  * Check if user exists (for verification)
  */
 export const verifyUserExists = (userId) => {
@@ -292,6 +347,8 @@ export default {
   saveRoute,
   getSavedRoutes,
   updateUserSettings,
+  updateUserProfile,
+  updateEmergencyContact,
   verifyUserExists,
   getUserStats,
 };

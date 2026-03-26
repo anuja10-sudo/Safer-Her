@@ -26,7 +26,7 @@ export default function LandingPage() {
                 routes, so you can focus on your journey.
               </p>
               <div className="flex flex-wrap gap-4 justify-center md:justify-start">
-                <Link to="/navigate">
+                <Link to="/blank">
                   <Button className="bg-linear-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 px-8 py-6 text-lg">
                     Get Started
                   </Button>

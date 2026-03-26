@@ -5,9 +5,9 @@ import { Shield, ArrowLeft } from "lucide-react";
 export default function SignInPage() {
   const { isSignedIn, isLoaded } = useAuth();
 
-  // Redirect to navigate if already signed in
+  // Redirect to dashboard if already signed in
   if (isLoaded && isSignedIn) {
-    return <Navigate to="/navigate" replace />;
+    return <Navigate to="/blank" replace />;
   }
 
   return (
@@ -50,7 +50,7 @@ export default function SignInPage() {
               path="/sign-in"
               routing="path"
               signUpUrl="/sign-up"
-              afterSignInUrl="/navigate"
+              afterSignInUrl="/blank"
               appearance={{
                 elements: {
                   rootBox: "w-full",
